@@ -1,0 +1,2 @@
+tier_1 = ['Mumbai', 'Delhi', 'Bangalore', 'Hyderabad', 'Chennai', 'Kolkata', 'Pune']
+tier_2 = ['Noida','Ahmedabad', 'Jaipur','Chandigarh', 'Lucknow', 'Kanpur', 'Nagpur', 'Indore', 'Thane', 'Bhopal', 'Visakhapatnam', 'Pimpri-Chinchwad', 'Patna', 'Vadodara', 'Ghaziabad', 'Ludhiana', 'Agra', 'Nashik', 'Faridabad', 'Meerut', 'indore', 'Rajkot', 'Varanasi', 'Srinagar', 'Dhanbad', 'Jabalpur', 'Amritsar', 'Allahabad', 'Ranchi', 'Howrah', 'Coimbatore', 'Jodhpur', 'Gwalior', 'Vijayawada', 'Madurai', 'Raipur', 'Kota', 'Guwahati']
