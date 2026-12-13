@@ -1,33 +1,50 @@
-# 🏥 Insurance Premium Prediction
+# 🏥 Insurance Premium Prediction System
 
-An end-to-end Machine Learning project that predicts insurance premiums based on user-specific information. The trained ML model is deployed as a REST API using **FastAPI** and containerized using **Docker** for easy deployment and portability.
+An end-to-end Machine Learning application that predicts insurance premium categories based on user-specific attributes. The project integrates a trained ML model with a **FastAPI backend**, a **Streamlit frontend**, and **Docker containerization**, with deployment on **Amazon Web Services (AWS)**.
 
 ## 🚀 Project Overview
 
-The Insurance Premium Prediction system takes relevant user information as input and uses a trained Machine Learning model to estimate the insurance premium.
+The Insurance Premium Prediction System uses Machine Learning to estimate an individual's insurance premium category based on factors such as age, BMI, lifestyle choices, annual income, city and occupation.
 
-The application provides a REST API through FastAPI, allowing users or other applications to send input data and receive predictions in JSON format.
+The application provides an interactive web interface built with Streamlit, which communicates with a FastAPI backend to process user inputs and generate predictions using the trained ML model.
 
-## ✨ Features
+The backend is containerized using Docker and deployed on AWS, making the application accessible beyond the local development environment.
 
-- **Machine Learning Model:** Predicts insurance premiums using user-specific attributes.
-- **FastAPI Integration:** Provides REST API endpoints for model predictions.
-- **Input Validation:** Uses Pydantic schemas to validate incoming data.
-- **Health Check Endpoint:** Checks application status and model availability.
-- **Dockerized Application:** Packages the application and its dependencies into a Docker container.
-- **Modular Code Structure:** Separates API logic, model prediction logic, configuration and input/output schemas.
+## ✨ Key Features
+
+- **Machine Learning Prediction:** Predicts insurance premium categories using a trained ML model.
+- **Interactive Frontend:** User-friendly Streamlit interface for entering personal and lifestyle information.
+- **REST API Integration:** FastAPI handles prediction requests and communicates with the ML model.
+- **Input Validation:** Pydantic schemas ensure structured and validated API inputs.
+- **Prediction Confidence:** Displays prediction confidence and class probabilities.
+- **Docker Containerization:** Packages the backend application and its dependencies into a Docker image.
+- **AWS Deployment:** Deploys the application infrastructure on AWS for remote accessibility.
 
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
 |---|---|
 | Python | Core programming language |
-| Scikit-learn | Machine Learning |
+| Scikit-learn | Machine Learning model |
 | Pandas & NumPy | Data processing |
-| FastAPI | Backend API development |
-| Pydantic | Data validation |
+| FastAPI | Backend REST API |
+| Streamlit | Frontend development |
+| Pydantic | Input validation |
 | Uvicorn | ASGI server |
-| Docker | Application containerization |
+| Docker | Containerization |
+| AWS | Cloud deployment |
+| Requests | Frontend-backend communication |
+
+## 🏗️ System Architecture
+
+The application follows a frontend-backend architecture:
+
+1. **User Input:** Users enter their details through the Streamlit interface.
+2. **API Request:** The frontend sends the input data to the FastAPI backend using HTTP POST requests.
+3. **Data Validation:** FastAPI validates the incoming data using Pydantic schemas.
+4. **ML Prediction:** The backend processes the validated inputs and passes them to the trained Machine Learning model.
+5. **Prediction Response:** The API returns the predicted insurance premium category, confidence score and class probabilities.
+6. **Result Display:** Streamlit displays the prediction results to the user.
 
 ## 📂 Project Structure
 
@@ -38,18 +55,39 @@ Insurance_Premium_prediction/
 │   └── Configuration files
 │
 ├── model/
-│   └── Model and prediction logic
+│   └── Trained ML model and prediction logic
 │
 ├── schema/
-│   └── Input and output schemas
+│   └── Input and output validation schemas
 │
 ├── app.py
+│   └── FastAPI backend
+│
+├── frontend.py
+│   └── Streamlit frontend
+│
 ├── Dockerfile
+│   └── Docker configuration
+│
 ├── requirements.txt
+│   └── Project dependencies
+│
 └── README.md
 ```
 
-## 📥 Installation and Setup
+## ⚙️ Input Features
+
+The application accepts the following user attributes:
+
+- **Age:** User's age.
+- **Weight:** Body weight in kilograms.
+- **Height:** Height in metres.
+- **Annual Income:** Income in lakhs per annum.
+- **Smoking Status:** Indicates whether the user is a smoker.
+- **City:** User's residential city.
+- **Occupation:** User's occupation category.
+
+## 📥 Installation and Local Setup
 
 ### 1. Clone the repository
 
@@ -63,13 +101,13 @@ git clone https://github.com/Janvi1466/Insurance_Premium_prediction.git
 cd Insurance_Premium_prediction
 ```
 
-### 3. Create a virtual environment
+### 3. Create and activate a virtual environment
 
 ```bash
 python -m venv myenv
 ```
 
-Activate it on Windows:
+For Windows:
 
 ```bash
 myenv\Scripts\activate
@@ -81,94 +119,81 @@ myenv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 5. Run the FastAPI application
+### 5. Start the FastAPI backend
 
 ```bash
 uvicorn app:app --reload
 ```
 
-The application will be available at:
+Backend runs at:
 
 `http://127.0.0.1:8000`
+
+Interactive API documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### 6. Start the Streamlit frontend
+
+Open another terminal, activate the virtual environment and run:
+
+```bash
+streamlit run frontend.py
+```
+
+The Streamlit application will open in your browser.
+
+**Note:** Ensure that the API_URL in `frontend.py` points to the correct running FastAPI backend. For local execution, use `http://127.0.0.1:8000/predict`.
 
 ## 🔗 API Endpoints
 
 | Endpoint | Method | Description |
 |---|---|---|
-| `/` | GET | Returns the application welcome message |
-| `/health` | GET | Checks application and ML model status |
-| `/predict` | POST | Accepts user data and returns the predicted insurance premium |
-
-### Interactive API Documentation
-
-FastAPI automatically generates interactive API documentation.
-
-Once the application is running, visit:
-
-`http://127.0.0.1:8000/docs`
-
-Use the Swagger UI to explore endpoints, provide input data and test predictions.
+| `/` | GET | Application welcome message |
+| `/health` | GET | Checks API and model health |
+| `/predict` | POST | Generates an insurance premium category prediction |
 
 ## 🐳 Docker Setup
 
-This project is containerized using Docker to ensure consistent execution across different environments.
+The FastAPI backend is containerized using Docker.
 
-### 1. Build the Docker image
-
-Run the following command from the project root directory:
+### Build Docker Image
 
 ```bash
 docker build -t insurance-premium-api .
 ```
 
-### 2. Run the Docker container
+### Run Docker Container
 
 ```bash
 docker run -d -p 8000:8000 --name insurance-api insurance-premium-api
 ```
 
-### 3. Access the application
-
-Open your browser and visit:
+Access the backend:
 
 `http://localhost:8000`
 
-For interactive API testing:
+API documentation:
 
 `http://localhost:8000/docs`
 
-### 4. Stop the container
+### Stop the Container
 
 ```bash
 docker stop insurance-api
 ```
 
-## ⚙️ Input Features
+## ☁️ AWS Deployment
 
-The prediction API accepts the following user attributes:
+The application has been deployed on Amazon Web Services (AWS), making the prediction system accessible remotely.
 
-- **BMI:** Body Mass Index.
-- **Age Group:** User's age category.
-- **Lifestyle Risk:** Lifestyle-related risk category.
-- **City Tier:** Classification of the user's city.
-- **Income (LPA):** Annual income in lakhs per annum.
-- **Occupation:** User's occupation category.
+The deployed architecture connects the Streamlit frontend with the FastAPI backend, allowing users to submit information and receive predictions through the application interface.
 
-These attributes are passed to the trained Machine Learning model to generate an insurance premium prediction.
+**Live Application:** [Add your deployed frontend URL here]
 
 ## 📌 Future Enhancements
 
-- Develop a user-friendly frontend for interacting with the prediction API.
-- Deploy the containerized application on a cloud platform.
-- Improve model performance through experimentation and hyperparameter tuning.
-- Add prediction monitoring and logging.
-
-## 👩‍💻 Author
-
-**Janvi Minda**
-
-B.Tech – Artificial Intelligence & Data Science
-
-GitHub: [Janvi1466](https://github.com/Janvi1466)
-
----
+- Improve prediction performance through further model experimentation.
+- Implement user authentication and prediction history.
+- Add monitoring and logging for production usage.
+- Enhance the frontend with additional visualizations and insights.
